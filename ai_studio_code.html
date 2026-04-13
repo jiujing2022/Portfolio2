@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Koichi Sakai | Technical Consultant</title>
+    
+    <!-- Google Fonts: Inter & Noto Sans JP -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;600;800&family=Noto+Sans+JP:wght@300;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* ==========================================================================
+           CSS Variables (IT Consultant Palette)
+           ========================================================================== */
+        :root {
+            /* Colors */
+            --bg-main: #090a0f;     /* Deep Navy Black */
+            --bg-sub: #12141c;      /* Dark Blue Gray */
+            --bg-light: #f0f2f5;    /* Cool Light Gray */
+            --text-dark-bg: #e2e8f0;/* Blueish White */
+            --text-light-bg: #0f172a;/* Dark Slate */
+            --text-muted: #64748b;  /* Muted Gray */
+            --accent: #3b82f6;      /* Electric Blue */
+            --accent-sub: #06b6d4;  /* Cyan */
+            
+            /* Typography */
+            --font-main: 'Inter', 'Noto Sans JP', sans-serif;
+            
+            /* Easing */
+            --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* ==========================================================================
+           Reset & Base
+           ========================================================================== */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-dark-bg);
+            font-family: var(--font-main);
+            font-weight: 300;
+            line-height: 1.6;
+            font-feature-settings: "palt";
+            letter-spacing: 0.06em;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        img, svg {
+            display: block;
+            max-width: 100%;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        /* ==========================================================================
+           Typography
+           ========================================================================== */
+        h1, h2, h3, h4, .font-bold {
+            font-weight: 800;
+        }
+
+        .text-accent { color: var(--accent); }
+        .text-muted { color: var(--text-muted); }
+
+        /* ==========================================================================
+           Layout & Utility
+           ========================================================================== */
+        .container {
+            width: 100%;
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 0 5vw;
+        }
+
+        .section-padding {
+            padding: 15vw 0;
+        }
+
+        .btn-ghost {
+            display: inline-flex;
+            align-items: center;
+            padding: 1rem 2.5rem;
+            border: 1px solid var(--text-dark-bg);
+            color: var(--text-dark-bg);
+            font-size: 0.9rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            transition: all 0.4s var(--ease-out-expo);
+            cursor: pointer;
+            margin-top: 2.5rem;
+            background: transparent;
+        }
+
+        .btn-ghost:hover {
+            background: var(--text-dark-bg);
+            color: var(--bg-main);
+        }
+
+        /* Animation Classes */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 1s var(--ease-out-expo), transform 1s var(--ease-out-expo);
+        }
+        .fade-up.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ==========================================================================
+           Header & Nav
+           ========================================================================== */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 2rem 5vw;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            transition: background 0.4s ease, padding 0.4s ease;
+        }
+
+        header.scrolled {
+            background: rgba(9, 10, 15, 0.85);
+            backdrop-filter: blur(10px);
+            padding: 1.2rem 5vw;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .logo {
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            z-index: 101;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 3rem;
+        }
+
+        .nav-links a {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: var(--accent);
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            transform: scaleX(1);
+            transform-origin: left;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 6px;
+            cursor: pointer;
+            z-index: 101;
+        }
+        .hamburger span {
+            width: 30px;
+            height: 1px;
+            background: var(--text-dark-bg);
+            transition: 0.3s;
+        }
+
+        /* ==========================================================================
+           Hero Section
+           ========================================================================== */
+        .hero {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        #hero-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            padding-left: 5vw;
+        }
+
+        .hero-label {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            letter-spacing: 0.1em;
+            margin-bottom: 1.5rem;
+            display: block;
+            text-transform: uppercase;
+        }
+
+        .hero-title {
+            font-size: clamp(4rem, 12vw, 10rem);
+            line-height: 0.9;
+            letter-spacing: -0.02em;
+            margin-bottom: 2rem;
+            text-transform: uppercase;
+        }
+
+        .hero-title span {
+            display: block;
+        }
+
+        .hero-copy {
+            font-size: clamp(1.2rem, 3vw, 1.8rem);
+            font-weight: 300;
+            color: var(--text-dark-bg);
+            font-family: 'Noto Sans JP', sans-serif;
+            margin-top: 1rem;
+        }
+
+        .stagger-item { opacity: 0; transform: translateY(40px); }
+
+        /* ==========================================================================
+           Experience Section (Horizontal Scroll)
+           ========================================================================== */
+        .experience-section {
+            padding-top: 10vw;
+            padding-bottom: 10vw;
+        }
+
+        .experience-header {
+            margin-bottom: 4rem;
+        }
+        
+        .experience-header h2 {
+            font-size: 3rem;
+            text-transform: uppercase;
+            font-weight: 300;
+        }
+
+        .scroll-wrapper {
+            position: relative;
+            width: 100%;
+            overflow-x: auto;
+            scrollbar-width: none;
+            cursor: grab;
+            padding-bottom: 2rem;
+            padding-left: 5vw;
+        }
+        .scroll-wrapper::-webkit-scrollbar {
+            display: none;
+        }
+        .scroll-wrapper:active {
+            cursor: grabbing;
+        }
+
+        .card-strip {
+            display: inline-flex;
+            align-items: center;
+            gap: 3vw;
+            padding-right: 10vw;
+        }
+
+        .exp-card-wrap {
+            width: clamp(320px, 45vw, 650px);
+            flex-shrink: 0;
+            transition: transform 0.5s var(--ease-out-expo);
+        }
+
+        .exp-card {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            background: var(--bg-sub);
+            border: 1px solid rgba(255,255,255,0.05);
+            padding: 3rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            transition: box-shadow 0.4s ease, border-color 0.4s ease;
+        }
+
+        .exp-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(45deg, transparent, rgba(59, 130, 246, 0.03), transparent);
+            pointer-events: none;
+        }
+
+        .exp-card:hover {
+            border-color: rgba(59, 130, 246, 0.3);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5), 0 0 20px rgba(59, 130, 246, 0.1);
+        }
+
+        .exp-title {
+            font-size: clamp(1.5rem, 2.5vw, 2.2rem);
+            margin-bottom: 0.5rem;
+            line-height: 1.2;
+        }
+        
+        .exp-company {
+            font-family: 'Noto Sans JP', sans-serif;
+            font-size: 1rem;
+            color: var(--accent);
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            letter-spacing: 0.05em;
+        }
+
+        .exp-desc {
+            font-family: 'Noto Sans JP', sans-serif;
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        /* ==========================================================================
+           Skills Section
+           ========================================================================== */
+        .skills-section {
+            background-color: var(--bg-sub);
+            position: relative;
+        }
+
+        /* Subtle grid background for tech feel */
+        .skills-section::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: 
+                linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+            background-size: 50px 50px;
+            pointer-events: none;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 5vw;
+            position: relative;
+            z-index: 2;
+        }
+
+        .skill-card {
+            padding: 2rem 0;
+        }
+
+        .skill-icon {
+            width: 50px;
+            height: 50px;
+            margin-bottom: 2rem;
+            transition: filter 0.3s ease, transform 0.3s ease;
+        }
+
+        .skill-icon svg {
+            width: 100%;
+            height: 100%;
+            stroke: var(--accent);
+            stroke-width: 1.2px;
+            fill: none;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .skill-card:hover .skill-icon {
+            filter: drop-shadow(0 0 10px rgba(59, 130, 246, 0.6));
+            transform: translateY(-5px);
+        }
+
+        .skill-title-en {
+            font-size: 1.2rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            letter-spacing: 0.05em;
+        }
+
+        .skill-tools {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            line-height: 1.8;
+        }
+
+        /* ==========================================================================
+           About Section (Light Theme)
+           ========================================================================== */
+        .about-section {
+            background-color: var(--bg-light);
+            color: var(--text-light-bg);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 5vw;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .about-initial {
+            font-size: 25vw;
+            line-height: 0.8;
+            font-weight: 800;
+            opacity: 0.05;
+            color: #000;
+            position: absolute;
+            left: -2vw;
+            top: 50%;
+            transform: translateY(-50%);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .about-content {
+            grid-column: 2;
+            max-width: 700px;
+        }
+
+        .about-label {
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 2rem;
+            display: block;
+        }
+
+        .about-heading {
+            font-size: clamp(2rem, 4vw, 3.5rem);
+            font-family: 'Noto Sans JP', sans-serif;
+            font-weight: 700;
+            line-height: 1.3;
+            margin-bottom: 2.5rem;
+        }
+
+        .about-text {
+            font-family: 'Noto Sans JP', sans-serif;
+            font-size: 1.1rem;
+            color: #334155;
+            margin-bottom: 3rem;
+            line-height: 1.8;
+        }
+
+        /* ==========================================================================
+           Contact Section
+           ========================================================================== */
+        .contact-section {
+            background-color: var(--bg-main);
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 80vh;
+        }
+
+        .contact-title {
+            font-size: clamp(3rem, 8vw, 7rem);
+            line-height: 0.9;
+            text-transform: uppercase;
+            margin-bottom: 2rem;
+        }
+
+        .contact-sub {
+            font-family: 'Noto Sans JP', sans-serif;
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            margin-bottom: 4rem;
+            max-width: 600px;
+            padding: 0 20px;
+        }
+
+        .mail-link {
+            font-size: clamp(1.2rem, 3vw, 2.5rem);
+            color: var(--accent);
+            font-weight: 300;
+            position: relative;
+            padding-bottom: 5px;
+            display: inline-block;
+            margin-bottom: 5rem;
+        }
+
+        .mail-link::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 100%;
+            height: 1px;
+            background: var(--accent);
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform 0.4s var(--ease-out-expo);
+        }
+
+        .mail-link:hover::after {
+            transform: scaleX(1);
+            transform-origin: left;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+        }
+
+        .social-links a {
+            display: block;
+            width: 24px;
+            height: 24px;
+            opacity: 0.6;
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+
+        .social-links a:hover {
+            opacity: 1;
+            transform: translateY(-3px);
+        }
+
+        .social-links svg {
+            width: 100%;
+            height: 100%;
+            stroke: var(--text-dark-bg);
+            stroke-width: 1.5;
+            fill: none;
+            stroke-linecap: square;
+        }
+
+        /* ==========================================================================
+           Footer
+           ========================================================================== */
+        footer {
+            background-color: #050508;
+            padding: 3rem 0;
+            text-align: center;
+            position: relative;
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(59, 130, 246, 0.5), transparent);
+        }
+
+        .footer-copy {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        /* ==========================================================================
+           Media Queries
+           ========================================================================== */
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 100%;
+                height: 100vh;
+                background: var(--bg-main);
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                transition: right 0.5s var(--ease-out-expo);
+                z-index: 100;
+            }
+
+            .nav-links.active {
+                right: 0;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .hamburger.active span:nth-child(1) {
+                transform: translateY(7px) rotate(45deg);
+            }
+            .hamburger.active span:nth-child(2) {
+                opacity: 0;
+            }
+            .hamburger.active span:nth-child(3) {
+                transform: translateY(-7px) rotate(-45deg);
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-content {
+                grid-column: 1;
+            }
+
+            .about-initial {
+                font-size: 60vw;
+                top: 5%;
+            }
+            
+            .hero-content {
+                padding-left: 0;
+            }
+
+            .exp-card {
+                padding: 2rem 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header id="header">
+        <a href="#" class="logo">Koichi Sakai</a>
+        <nav>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <!-- SVG Particle Background (Handled by JS) -->
+        <svg id="hero-canvas"></svg>
+
+        <div class="container">
+            <div class="hero-content">
+                <span class="hero-label stagger-item">Technical Consultant / IT Infrastructure Specialist</span>
+                <h1 class="hero-title">
+                    <span class="text-accent stagger-item">Koichi</span>
+                    <span class="stagger-item">Sakai</span>
+                </h1>
+                <p class="hero-copy stagger-item">SaaSの価値を最大化し、ビジネスを駆動する。</p>
+                <div class="stagger-item">
+                    <a href="#experience" class="btn-ghost">View Experience →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section (Horizontal Scroll) -->
+    <section class="experience-section" id="experience">
+        <div class="container experience-header fade-up">
+            <h2>Experience</h2>
+        </div>
+        
+        <div class="scroll-wrapper" id="scroll-container">
+            <div class="card-strip">
+                
+                <!-- Project 1 -->
+                <div class="exp-card-wrap fade-up">
+                    <div class="exp-card">
+                        <h3 class="exp-title">Technical Consultant</h3>
+                        <p class="exp-company">アドビ株式会社</p>
+                        <p class="exp-desc">エンタープライズ顧客向け技術支援・導入コンサルティング。<br>オンボーディングからライセンス展開、SSO構築等のID管理の実装支援まで一気通貫で担当。技術的な観点から商談を支援しチームの技術力底上げに寄与。</p>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="exp-card-wrap fade-up">
+                    <div class="exp-card">
+                        <h3 class="exp-title">Migration Leader</h3>
+                        <p class="exp-company">日本ビジネスシステムズ株式会社</p>
+                        <p class="exp-desc">1000名規模のMicrosoft 365テナント移行プロジェクト。<br>要件定義から移行実施、移行後のハイパーケアまでを主導。ゼロベースからアカウント管理フローを標準化し、想定問い合わせ数を80%削減。</p>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="exp-card-wrap fade-up">
+                    <div class="exp-card">
+                        <h3 class="exp-title">BtoB Technical Support</h3>
+                        <p class="exp-company">アルティウスリンク株式会社</p>
+                        <p class="exp-desc">Microsoft 365全般の技術サポートおよび環境構築。<br>Intuneを用いた端末管理やAzure ADのアクセス制御対応のほか、PowerShellを活用したアカウント管理・ログ取得の自動化スクリプト作成を実行。</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="skills-section section-padding" id="skills">
+        <div class="container">
+            <div class="skills-grid">
+                
+                <!-- Skill 1 -->
+                <div class="skill-card fade-up">
+                    <div class="skill-icon">
+                        <!-- SaaS / IDaaS (Cloud Icon) -->
+                        <svg viewBox="0 0 24 24">
+                            <path d="M6 19h11a4 4 0 00.5-7.9 6 6 0 00-11.4-1.2A3.5 3.5 0 006 19z"/>
+                        </svg>
+                    </div>
+                    <h3 class="skill-title-en">SaaS / IDaaS</h3>
+                    <p class="skill-tools">Microsoft 365<br>Adobe Admin Console<br>Azure AD (Entra ID)<br>Microsoft Intune</p>
+                </div>
+
+                <!-- Skill 2 -->
+                <div class="skill-card fade-up">
+                    <div class="skill-icon">
+                        <!-- Scripting / Automation (Terminal Icon) -->
+                        <svg viewBox="0 0 24 24">
+                            <rect x="2" y="4" width="20" height="16" rx="2" />
+                            <polyline points="6 9 10 12 6 15" />
+                            <line x1="12" y1="15" x2="16" y2="15" />
+                        </svg>
+                    </div>
+                    <h3 class="skill-title-en">Scripting / Automation</h3>
+                    <p class="skill-tools">PowerShell<br>Python<br>運用自動化・ツール作成<br>業務プロセスの仕組化</p>
+                </div>
+
+                <!-- Skill 3 -->
+                <div class="skill-card fade-up">
+                    <div class="skill-icon">
+                        <!-- OS / Network (Server/Network Icon) -->
+                        <svg viewBox="0 0 24 24">
+                            <rect x="4" y="2" width="16" height="6" rx="1" />
+                            <rect x="4" y="9" width="16" height="6" rx="1" />
+                            <rect x="4" y="16" width="16" height="6" rx="1" />
+                            <circle cx="7" cy="5" r="1" />
+                            <circle cx="7" cy="12" r="1" />
+                            <circle cx="7" cy="19" r="1" />
+                        </svg>
+                    </div>
+                    <h3 class="skill-title-en">OS / Network</h3>
+                    <p class="skill-tools">Windows Server / Client<br>Linux / macOS<br>TCP/IP / 小規模NW設計<br>Cisco L2/L3 / OSPF</p>
+                </div>
+
+                <!-- Skill 4 -->
+                <div class="skill-card fade-up">
+                    <div class="skill-icon">
+                        <!-- Project Management (Nodes Icon) -->
+                        <svg viewBox="0 0 24 24">
+                            <circle cx="6" cy="12" r="3" />
+                            <circle cx="18" cy="6" r="3" />
+                            <circle cx="18" cy="18" r="3" />
+                            <line x1="8.5" y1="10.5" x2="15.5" y2="7.5" />
+                            <line x1="8.5" y1="13.5" x2="15.5" y2="16.5" />
+                        </svg>
+                    </div>
+                    <h3 class="skill-title-en">Project Management</h3>
+                    <p class="skill-tools">移行計画策定<br>要件定義<br>ステークホルダー調整<br>メンバー育成 / 業務フロー整備</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about-section section-padding" id="about">
+        <div class="about-initial">K</div>
+        <div class="container about-grid">
+            <div><!-- Empty spacer for grid offset --></div>
+            <div class="about-content fade-up">
+                <span class="about-label">About</span>
+                <h2 class="about-heading">営業と技術の<br>橋渡しとなる存在</h2>
+                <p class="about-text">13年以上のITサポート・コンサルティング経験を通じ、Microsoft 365やAdobe等のSaaS製品導入・移行プロジェクトを一気通貫で担当してまいりました。</p>
+                <p class="about-text">「商材の価値」を深く理解し、顧客課題と結びつける提案力を強みとしています。技術的な制約と顧客要望を整合させ、属人化を解消する仕組みづくりと業務プロセスの標準化に貢献します。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section section-padding" id="contact">
+        <div class="container fade-up">
+            <h2 class="contact-title">
+                <span style="display: block;">Let's Work</span>
+                <span style="display: block;">Together</span>
+            </h2>
+            <p class="contact-sub">プロジェクトのご相談や技術支援について、お気軽にお問い合わせください。</p>
+            
+            <a href="mailto:superace2006turbo@yahoo.co.jp" class="mail-link">superace2006turbo@yahoo.co.jp</a>
+
+            <div class="social-links">
+                <!-- Generic Link/External Icon -->
+                <a href="#" aria-label="Link 1">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3" />
+                    </svg>
+                </a>
+                <!-- Code/Terminal Icon -->
+                <a href="#" aria-label="Link 2">
+                    <svg viewBox="0 0 24 24">
+                        <polyline points="16 18 22 12 16 6" />
+                        <polyline points="8 6 2 12 8 18" />
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p class="footer-copy">&copy; 2026 Koichi Sakai. All Rights Reserved.</p>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // ==========================================================================
+            // 1. Header Scroll Effect & Mobile Menu
+            // ==========================================================================
+            const header = document.getElementById('header');
+            const hamburger = document.getElementById('hamburger');
+            const navLinks = document.getElementById('nav-links');
+
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+            });
+
+            hamburger.addEventListener('click', () => {
+                hamburger.classList.toggle('active');
+                navLinks.classList.toggle('active');
+            });
+
+            navLinks.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    hamburger.classList.remove('active');
+                    navLinks.classList.remove('active');
+                });
+            });
+
+            // ==========================================================================
+            // 2. Intersection Observer (Fade-up Animations)
+            // ==========================================================================
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.15
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.fade-up').forEach(el => {
+                observer.observe(el);
+            });
+
+            // ==========================================================================
+            // 3. Hero Initial Stagger Animation
+            // ==========================================================================
+            const staggerItems = document.querySelectorAll('.stagger-item');
+            staggerItems.forEach((item, index) => {
+                setTimeout(() => {
+                    item.style.transition = 'opacity 1s cubic-bezier(0.16, 1, 0.3, 1), transform 1s cubic-bezier(0.16, 1, 0.3, 1)';
+                    item.style.opacity = '1';
+                    item.style.transform = 'translateY(0)';
+                }, 200 * index + 300);
+            });
+
+            // ==========================================================================
+            // 4. Horizontal Scroll (Experience Section) - Mouse wheel & Drag
+            // ==========================================================================
+            const slider = document.getElementById('scroll-container');
+            let isDown = false;
+            let startX;
+            let scrollLeft;
+
+            // マウスドラッグでのスクロール
+            slider.addEventListener('mousedown', (e) => {
+                isDown = true;
+                startX = e.pageX - slider.offsetLeft;
+                scrollLeft = slider.scrollLeft;
+            });
+            slider.addEventListener('mouseleave', () => {
+                isDown = false;
+            });
+            slider.addEventListener('mouseup', () => {
+                isDown = false;
+            });
+            slider.addEventListener('mousemove', (e) => {
+                if (!isDown) return;
+                e.preventDefault();
+                const x = e.pageX - slider.offsetLeft;
+                const walk = (x - startX) * 2;
+                slider.scrollLeft = scrollLeft - walk;
+            });
+
+            // マウスホイールでの横スクロール
+            slider.addEventListener('wheel', (e) => {
+                const isAtLeftEnd = slider.scrollLeft === 0;
+                const isAtRightEnd = slider.scrollLeft + slider.clientWidth >= slider.scrollWidth - 1; 
+
+                if (e.deltaY > 0 && !isAtRightEnd) {
+                    e.preventDefault();
+                    slider.scrollLeft += e.deltaY;
+                } else if (e.deltaY < 0 && !isAtLeftEnd) {
+                    e.preventDefault();
+                    slider.scrollLeft += e.deltaY;
+                }
+            }, { passive: false });
+
+            // ==========================================================================
+            // 5. SVG Particle Animation (Network / Tech Theme)
+            // ==========================================================================
+            const svgNS = "http://www.w3.org/2000/svg";
+            const svgContainer = document.getElementById('hero-canvas');
+            const numParticles = 35; // 少し数を増やしてネットワーク感を強調
+            const particles = [];
+            const colors = ['#3b82f6', '#06b6d4']; // Blue, Cyan
+
+            let width = window.innerWidth;
+            let height = window.innerHeight;
+            
+            const linesPath = document.createElementNS(svgNS, "path");
+            linesPath.setAttribute('stroke', '#3b82f6');
+            linesPath.setAttribute('stroke-width', '0.6');
+            linesPath.setAttribute('fill', 'none');
+            linesPath.setAttribute('opacity', '0.15');
+            svgContainer.appendChild(linesPath);
+
+            let mouse = { x: null, y: null };
+            document.querySelector('.hero').addEventListener('mousemove', (e) => {
+                const rect = svgContainer.getBoundingClientRect();
+                mouse.x = e.clientX - rect.left;
+                mouse.y = e.clientY - rect.top;
+            });
+            document.querySelector('.hero').addEventListener('mouseleave', () => {
+                mouse.x = null;
+                mouse.y = null;
+            });
+
+            window.addEventListener('resize', () => {
+                width = window.innerWidth;
+                height = window.innerHeight;
+            });
+
+            class Particle {
+                constructor() {
+                    this.x = Math.random() * width;
+                    this.y = Math.random() * height;
+                    this.vx = (Math.random() - 0.5) * 0.4;
+                    this.vy = (Math.random() - 0.5) * 0.4;
+                    this.radius = Math.random() * 1.5 + 1;
+                    this.color = colors[Math.floor(Math.random() * colors.length)];
+                    this.opacity = Math.random() * 0.3 + 0.2;
+                    
+                    this.element = document.createElementNS(svgNS, "circle");
+                    this.element.setAttribute('r', this.radius);
+                    this.element.setAttribute('fill', this.color);
+                    this.element.setAttribute('opacity', this.opacity);
+                    svgContainer.appendChild(this.element);
+                }
+
+                update() {
+                    this.x += this.vx;
+                    this.y += this.vy;
+
+                    if (this.x < 0 || this.x > width) this.vx *= -1;
+                    if (this.y < 0 || this.y > height) this.vy *= -1;
+
+                    if (mouse.x && mouse.y) {
+                        const dx = mouse.x - this.x;
+                        const dy = mouse.y - this.y;
+                        const dist = Math.sqrt(dx * dx + dy * dy);
+                        if (dist < 200) {
+                            this.x += dx * 0.002;
+                            this.y += dy * 0.002;
+                        }
+                    }
+
+                    this.element.setAttribute('cx', this.x);
+                    this.element.setAttribute('cy', this.y);
+                }
+            }
+
+            for (let i = 0; i < numParticles; i++) {
+                particles.push(new Particle());
+            }
+
+            function animateParticles() {
+                let dPath = "";
+
+                for (let i = 0; i < particles.length; i++) {
+                    particles[i].update();
+                    
+                    for (let j = i + 1; j < particles.length; j++) {
+                        const dx = particles[i].x - particles[j].x;
+                        const dy = particles[i].y - particles[j].y;
+                        const dist = Math.sqrt(dx * dx + dy * dy);
+
+                        // 距離を少し広げて、ネットワークのノードのような結びつきを作る
+                        if (dist < 180) {
+                            dPath += `M ${particles[i].x} ${particles[i].y} L ${particles[j].x} ${particles[j].y} `;
+                        }
+                    }
+                }
+                
+                linesPath.setAttribute('d', dPath);
+                requestAnimationFrame(animateParticles);
+            }
+
+            animateParticles();
+
+        });
+    </script>
+</body>
+</html>
